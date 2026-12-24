@@ -1,0 +1,31 @@
+{
+  "defaults": {
+    "backgroundType": "image",
+    "backgroundUrl": "reading/background.jpg",
+    "backgroundPosition": "center",
+    "overlayOpacity": 0.5
+  },
+  "books": [
+    {
+      "id": "book_003",
+      "title": "浪客行 1",
+      "author": "井上雄彦",
+      "description": "井上雄彦以吉川英治的《宫本武藏》为底本重新演绎的剑客故事。画风从写实走向水墨，被视为日本漫画的巅峰之作。",
+      "shelfId": "shelf_01",
+      "width": 0.128,
+      "height": 0.182,
+      "depth": 0.0185,
+      "year": 1998,
+      "cover": "reading/book_003/cover.jpg",
+      "spine": "reading/book_003/spine.jpg",
+      "backCover": "reading/book_003/back.jpg",
+      "backgroundUrl": "reading/book_003/background.mp4",
+      "backgroundType": "video",
+      "order": 2,
+      "backgroundPosition": "center",
+      "overlayOpacity": 0.45,
+      "category": "漫画",
+      "slot": "浪客行 · 01"
+    }
+  ]
+}

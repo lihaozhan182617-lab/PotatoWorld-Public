@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>薯力全开！ · 云朵学园</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#8bddff;color:#21213c;font:700 15px "Microsoft Yahei",sans-serif;user-select:none}canvas{display:block}#hud,#speed,#flash{position:fixed;inset:0;pointer-events:none}#speed{background:repeating-conic-gradient(#fff9 0 .16deg,transparent .26deg 6deg,#fff4 6.3deg 6.47deg,transparent 6.6deg 10deg);mask-image:radial-gradient(ellipse,transparent 48%,black);opacity:0}#flash{background:#ffeb9b;opacity:0}header,footer,#hint,#hot,#menu,button{border:3px solid #201d37;box-shadow:4px 5px #201d37;border-radius:15px;background:#fffbed;padding:12px 17px;position:absolute}header{top:24px;left:24px;transform:rotate(-1.5deg);width:232px}header b,footer b{font-size:19px;font-weight:1000}header em{float:right;font:900 italic 22px Arial;color:#f65733}i{display:block;background:#24233a;height:13px;border:2px solid #24233a;border-radius:10px;margin:7px 0;overflow:hidden}i span{background:repeating-linear-gradient(115deg,#ff7641 0 8px,#ffb934 8px 14px);display:block;height:100%;width:0}#combo{position:absolute;top:131px;left:40px;font:1000 italic 32px Arial;color:#ffda42;-webkit-text-stroke:1.5px #211e38;text-shadow:2px 3px #211e38}footer{bottom:26px;right:24px;transform:rotate(-2deg);background:#ffdc56;min-width:177px}#hint{bottom:24px;left:24px;font-size:13px}#hot{right:24px;top:24px;background:#222139;color:white;font-size:12px;border:2px solid #fff;box-shadow:none}#cross{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:2px solid white;width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 2px #26263d88}#cross.aim{width:30px;height:30px;background:radial-gradient(#fb4830 10%,transparent 12%)}#bang{position:absolute;top:30%;left:56%;font:1000 italic clamp(36px,6vw,100px) Impact,sans-serif;color:#ffd73b;-webkit-text-stroke:3px #251f37;filter:drop-shadow(4px 5px #ef5137);transform:rotate(-11deg);opacity:0}#menu{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(94%,440px);padding:25px;box-shadow:8px 9px #211f38,0 0 0 100vw #171c3766;line-height:1.9}h1{font-size:34px;font-style:italic;margin:0}button{position:static;font:inherit;margin:5px;padding:8px 14px;cursor:pointer;background:#ffda41}button:hover{background:#ff8a44}small{display:block;line-height:1.8;margin:10px 0}#load{position:fixed;top:45%;width:100%;text-align:center;font-size:24px}select,input{accent-color:#ff6a35}#charge{position:absolute;left:45%;width:10%;top:54%;display:none}@media(max-width:760px){#hint{display:none}}
+
+:root{--ink:#1d2c47;--paper:#fff9e8;--accent:#ff593a}
+body{color:var(--ink);background:#9cd7ee}
+header,footer,#hint,#hot,#menu,button{border:2px solid var(--ink);border-radius:8px;box-shadow:3px 4px var(--ink);background:var(--paper)}
+header{width:218px;padding:12px 15px;transform:skew(-4deg);background:repeating-linear-gradient(-30deg,#f9dab333 0 1px,transparent 1px 5px),var(--paper)}
+header em{color:#d84424}header i{height:9px;background:#d4e2de;border:1px solid var(--ink)}
+header b,footer b{font-weight:900;letter-spacing:1.5px}
+#count{font-size:12px;font-variant-numeric:tabular-nums}
+#hot{background:var(--ink);color:white;border:1px solid white;border-radius:20px;padding:7px 14px;box-shadow:none}
+footer{transform:skew(-5deg);padding:10px 20px 10px 25px;background:linear-gradient(90deg,#ff613b 0 8px,#ffde65 8px)}
+#state{font-size:13px;margin-top:2px}
+#combo{top:119px;left:32px}
+#hint{bottom:26px;left:23px;font-size:13px;line-height:1.9;padding:9px 14px}
+kbd{padding:1px 5px;border-radius:4px;background:var(--ink);color:var(--paper);font:bold 12px Arial}
+#menu{border-radius:18px;padding:24px 28px;box-shadow:7px 8px var(--ink),0 0 0 100vw #12224380}
+button{padding:7px 10px;font-size:14px}#resume{background:#ffde65}
+#cross{width:7px;height:7px;background:white;box-shadow:0 0 0 1.5px var(--ink)}
+#load{background:var(--paper);padding:15px 0;border-block:3px solid var(--ink);z-index:10}
+@media(max-width:1000px){#hint{max-width:53%;font-size:12px}}
+
+#flash{background:radial-gradient(ellipse,transparent 34%,#ffce4c66 67%,#ff7d31)}
+#speed{inset:-18%;background:repeating-conic-gradient(#fff 0 .12deg,transparent .17deg 4.4deg,#bdefff 4.42deg 4.66deg,transparent 4.7deg 8.8deg,#fff9 9deg 9.11deg,transparent 9.15deg 15deg);mask-image:radial-gradient(ellipse,transparent 30%,#000 67%);animation:dash .32s steps(4) infinite}
+#speed:after{content:"";position:absolute;inset:0;background:repeating-conic-gradient(transparent 0deg 10deg,#fff9 10.04deg 10.38deg,transparent 10.41deg 21deg);animation:dash .21s steps(3) infinite reverse}
+@keyframes dash{from{transform:scale(.87) rotate(-1deg)}to{transform:scale(1.16) rotate(2deg)}}
+.paused #speed,.paused #speed:after{animation-play-state:paused}
+#charge{height:12px;width:14%;left:43%;top:55%;border:2px solid var(--ink)}
+#meter{background:linear-gradient(90deg,#ff5539,#ffdd47,#fffce3)}
+#bang{font-size:clamp(36px,5vw,84px);left:57%;top:25%;transform-origin:center}
+
+#feat,#legend,#studio{position:fixed;left:50%;transform:translateX(-50%);padding:10px 18px;background:#1d2c47ed;color:#fff8dc;border-radius:9px;pointer-events:none;z-index:4}
+#feat{top:18%;font-size:22px;color:#ffdc56}#legend{top:4%;white-space:nowrap}
+#studio{bottom:4%;width:max-content;max-width:90vw;text-align:center}
+#notice,#scores{color:#b94026;font-size:13px}#notice{color:#ffdd77}
+.shooting #hud,.shooting #speed,.shooting #flash,.shooting #feat,.shooting #legend{display:none}
+#menu{max-height:92vh;overflow:auto}
+</style>
+<div id="legend" hidden>神土豆之眼　｜　黄 · 立柱　蓝 · 梁板　红 · 受损</div>
+<div id="feat" hidden></div>
+<div id="studio" hidden>战损摄影　·　WASD 移动　Q / E 升降　滚轮变焦　J 角色　H 隐藏　Enter 导出　<span id="albumKey"></span>P 返回<div id="notice"></div></div>
+<div id="speed"></div><div id="flash"></div><div id="hud" hidden>
+<header><em id="percent">0%</em><b>云朵学园</b><i><span id="bar"></span></i><span id="count"></span></header>
+<div id="combo"></div><div id="hot">ESC　暂停 / 操作</div><div id="cross"></div><div id="bang">POW!</div><i id="charge"><span id="meter"></span></i>
+<footer><b id="mode"></b><div id="state"></div></footer><div id="hint">点击接管鼠标　<kbd>WASD</kbd> 移动　<kbd>空格</kbd> 起飞　<kbd>Shift</kbd> 冲刺　<kbd>C</kbd> 俯冲</div></div>
+<div id="load">小土豆正在巨大化…</div>
+<section hidden id="menu"><h1>薯力全开！</h1>云朵学园　/　自由沙盒
+<small>WASD 移动 · 鼠标观察 · Alt 环视 · 滚轮缩放 · V 切视角<br>空格 飞行 / 落地 · Q 上升 · E 下降 · Shift 加速<br>C 俯冲 · 1 拳套 · 左键连打 · 右键蓄力 · F 踢<br>2 火箭炮 · 左键发射 · T 切体型 · R 重置<br>X 神土豆之眼 · G 空中翻滚 · P 战损摄影</small><div id="scores"></div>
+画质 <select id="quality"><option selected>自动</option><option>低</option><option>中</option><option>高</option></select>　音量 <input id="vol" type="range" min="0" max="1" step=".05" value=".45">
+<p><button id="resume">继续</button><button id="reset">重置地图</button><button id="room">返回个人房间</button></p></section>
+<aside hidden id="failed" style="position:fixed;z-index:9999;top:12px;left:12px;background:#fff;padding:12px;color:#182038">校园加载异常　<a href="./index.html">重试</a>　<a href="../room.html?return=school">返回书房</a></aside>
+<script>
+function showFailed(){document.getElementById('failed').hidden=false}
+addEventListener('error',showFailed);addEventListener('unhandledrejection',showFailed)
+</script>
+<script type=module src="./main.js"></script></html>

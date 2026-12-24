@@ -1,0 +1,32 @@
+body #places{left:22px;top:22px;bottom:auto;transform:none;gap:4px;border-radius:14px;background:#191d24dc;backdrop-filter:blur(16px);z-index:5}
+body #places button{font:500 14px system-ui;padding:10px 14px;cursor:pointer;border-radius:10px}
+#menuKey kbd{font-size:11px;opacity:.7;border:1px solid #fff5;padding:2px 4px;border-radius:4px}
+#places #menuKey[aria-expanded=true]{color:#a8e1cf}
+#drawer{position:absolute;left:0;top:calc(100% + 10px);width:318px;max-height:calc(100vh - 130px);overflow:auto;padding:16px;background:#191d24f7;border:1px solid #fff2;border-radius:16px;box-shadow:0 10px 36px #090d1640}
+#drawer strong,#drawer small{display:block;color:#d4c6ab;font:13px system-ui;letter-spacing:1px;margin:6px 0 12px}
+#drawer .spots{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:12px}
+body #places #drawer button{padding:10px 6px;background:#ffffff0c;font-size:13px;justify-content:center}
+body #places #drawer button[aria-pressed=true]{color:#24302e;background:#ace2cf}
+#drawer details{border-top:1px solid #fff2;margin-top:14px;padding:15px 0;cursor:pointer}
+#stampList{white-space:pre-line;color:#a8e1cf;columns:2;line-height:2;margin-top:12px;font-size:13px}
+#miniTrack,#stamp,#buff:not(:empty){position:fixed;right:22px;border:1px solid #ffffff26;color:#e9f2e8;background:#191d24dd;border-radius:20px;padding:10px 17px;font:13px system-ui;box-shadow:0 4px 16px #0002;pointer-events:none}
+#miniTrack{bottom:24px;max-width:25vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;pointer-events:auto;cursor:pointer}
+#stamp{top:24px;color:#ffda99}
+#buff{top:72px}
+body:not(:has(canvas:is([data-mode="Focus"],[data-mode="Exploration"]))) :is(#miniTrack,#stamp,#buff),body.clean :is(#places,#miniTrack,#stamp,#buff,#label,#flavors,#walk,#toast){display:none!important}
+body:has(#walk:not([hidden])) #miniTrack{bottom:82px}
+@media(max-width:1060px){#keys,#keys kbd{font-size:11px}#keys kbd{padding:1px 2px}}
+
+.homeLink,#back{color:#f6d9ab;text-decoration:none}
+.homeLink{display:block;padding:5px 0 12px;border-bottom:1px solid #fff2;margin-bottom:14px}
+#back{position:fixed;top:24px;left:24px;padding:12px;background:#161b26dc;border-radius:8px;z-index:20}
+#clues{white-space:pre-line;line-height:2;font-size:13px;padding:8px 0;color:#efe5d4}
+#guide{margin-top:12px}
+#places :focus-visible{outline:2px solid #ffdc9c;outline-offset:2px}
+#status:not(:empty){background:linear-gradient(#101826b5,#121929ec),url('/mac/room.webp') center/cover;letter-spacing:3px;z-index:19}
+
+#retryDecor{position:fixed;bottom:20px;left:24px;color:#ffdc9c;background:#172235;border:0;padding:12px;border-radius:6px;cursor:pointer}
+
+#retryRoom{position:fixed;z-index:21;left:50%;top:58%;transform:translateX(-50%);background:#ffdda5;color:#142131;padding:12px 28px;border:none;border-radius:6px;cursor:pointer}
+
+#drawer .lighting-controls{display:grid;grid-template-columns:1fr 1fr;gap:5px}#drawer .lighting-controls button[aria-pressed=true]{background:#ffdfa5;color:#372617}

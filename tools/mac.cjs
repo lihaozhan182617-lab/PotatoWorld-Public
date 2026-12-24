@@ -1,0 +1,122 @@
+const {chromium}=require('playwright-core')
+const assert=require('node:assert/strict')
+const fs=require('node:fs')
+async function main(){
+ const browser=await chromium.launch({channel:'chrome',args:['--no-proxy-server','--enable-unsafe-swiftshader']})
+ try{
+ const page=await browser.newPage({viewport:{width:1280,height:800},hasTouch:true})
+ const errors=[],glbs=[]
+ page.on('pageerror',e=>{errors.push(e.message);console.log(e.message)})
+ page.on('console',m=>{if(m.type()==='error'){errors.push(m.text());console.log(m.text().slice(0,140))}})
+ page.on('response',r=>{if(r.status()>=400)errors.push(r.url());if(r.url().endsWith('.bin'))glbs.push(r.url())})
+ const shot=n=>page.screenshot({path:'qa/mac-'+n+'.png'})
+ const state=s=>page.waitForFunction(s=>document.body.dataset.device===s,s,{timeout:8000})
+ const pose=()=>page.evaluate(()=>[...bookQA.camera.matrixWorld.elements,...bookQA.camera.projectionMatrix.elements])
+ const point=async (base=false)=>page.evaluate(base=>{
+  const {mac,camera}=bookQA
+  const p=mac.screen.center.clone()
+  if(base)p.set(.87,.749,.4)
+  p.project(camera)
+  return [(p.x+1)*innerWidth/2,(1-p.y)*innerHeight/2]
+ },base)
+ await page.goto('http://127.0.0.1:'+process.argv[2]+'/room.html?qa')
+ await page.waitForFunction(()=>window.bookQA)
+ const start=await pose()
+ const pt=await point()
+ console.log('point',pt)
+ await page.mouse.move(...pt)
+ console.log('hover',await page.locator('#label').textContent())
+ await page.evaluate(()=>{
+   const {camera,mac}=bookQA;window.motion=[];
+   function record(){
+     motion.push([performance.now(),camera.position.distanceTo(mac.screen.center),camera.fov]);
+     if(document.body.dataset.device!=='desktop' && motion.length<300)requestAnimationFrame(record)
+   }
+   requestAnimationFrame(record)
+ })
+ await page.mouse.click(...pt)
+ await state('entering')
+ await page.waitForTimeout(590);await shot('approach')
+ await state('desktop')
+ await shot('desktop')
+ const motion=await page.evaluate(()=>window.motion)
+ const samples=motion.map(row=>row[1])
+ assert(samples.length>4 && samples.at(-1)<.48)
+ assert(samples.every((d,i)=>!i||d<=samples[i-1]+.001))
+ fs.writeFileSync('qa/mac-motion.json',JSON.stringify(motion))
+ const verifyFit=()=>page.evaluate(()=>{
+   const {center,right,up}=bookQA.mac.screen
+   const r=document.querySelector('.display').getBoundingClientRect()
+   const errors=[]
+   for(const i of [-1,1])for(const j of [-1,1]){
+    const p=center.clone().addScaledVector(right,i/2).addScaledVector(up,j/2).project(bookQA.camera)
+    errors.push(Math.abs((p.x+1)*innerWidth/2-(i>0?r.right:r.left)),Math.abs((1-p.y)*innerHeight/2-(j>0?r.top:r.bottom)))
+   }
+   return Math.max(...errors)
+ })
+ const fit=await verifyFit();console.log('projection',fit);assert(fit<1)
+ const app=async (id,where='dock')=>{
+   await page.click('.'+where+' [data-app="'+id+'"]',{timeout:4000})
+   await page.waitForSelector('[data-window="'+id+'"].active',{timeout:3000})
+   await page.waitForTimeout(300)
+ }
+ await app('about','shortcuts')
+ await shot('about')
+ await page.fill('[aria-label="个人简介"]','测试个人简介')
+ const bar=page.locator('article.active .bar')
+ const r=await bar.boundingBox()
+ await page.mouse.move(r.x+r.width/2,r.y+10);await page.mouse.down()
+ await page.mouse.move(r.x+r.width/2+80,r.y+50,{steps:4});await page.mouse.up()
+ assert((await bar.boundingBox()).x>r.x+60)
+ await app('projects');await page.click('article.active summary');await page.waitForTimeout(300);await shot('projects')
+ await app('about');await page.click('article.active [aria-label="最小化"]')
+ await app('books');await page.fill('article.active input','人类简史')
+ await page.click('article.active .list button')
+ await page.click('[aria-label="4 星"]')
+ await page.fill('[aria-label="阅读感受"]','阅读记录测试')
+ await shot('books')
+ await app('notes');await page.click('.new')
+ await page.fill('[aria-label="笔记正文"]','窗口测试\n笔记内容')
+ await page.click('article.active [aria-label="切换大小"]')
+ await shot('notes')
+ await app('settings')
+ await page.selectOption('[aria-label="窗口主题"]','dark')
+ await page.click('.swatches [data-wall=dawn]')
+ await page.click('[name=sound]');await page.waitForTimeout(430)
+ await shot('settings')
+ await page.click('article.active [aria-label="关闭"]')
+ assert.equal(await page.locator('article.active').getAttribute('data-window'),'notes')
+ await page.mouse.click(18,80)
+ await state('desktop')
+ assert.equal(await page.locator('iframe').count(),0)
+ await page.click('.leave');await state('room')
+ assert.deepEqual(await pose(),start)
+ console.log('desktop complete')
+ await page.mouse.click(...await point(true));await state('desktop')
+ await app('notes');assert.equal(await page.inputValue('[aria-label="笔记正文"]'),'窗口测试\n笔记内容')
+ await app('books');await page.fill('article.active input','人类简史')
+ assert.equal(await page.inputValue('[aria-label="阅读感受"]'),'阅读记录测试')
+ assert.equal(await page.locator('.rating .lit').count(),4)
+ await app('about');assert.equal(await page.inputValue('[aria-label="个人简介"]'),'测试个人简介')
+ await app('settings')
+ assert.equal(await page.inputValue('[aria-label="窗口主题"]'),'dark')
+ assert(await page.isChecked('[name=sound]'))
+ assert.equal(await page.getAttribute('.display','data-wall'),'dawn')
+ await page.setViewportSize({width:390,height:844})
+ await page.waitForTimeout(500)
+ await shot('mobile');assert(await verifyFit()<1)
+ await page.touchscreen.tap(...await page.locator('.dock [data-app=notes]').evaluate(b=>{const r=b.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]}))
+ await page.waitForSelector('article.active[data-window=notes]')
+ await page.keyboard.press('Escape');await state('room')
+ await page.setViewportSize({width:1280,height:800});await page.waitForTimeout(500)
+ assert.deepEqual(await pose(),start)
+ assert.deepEqual(glbs.map(url=>new URL(url).pathname.split('/').pop()).sort(),
+   ['decor.bin','dragon.bin','potato.bin','room-ao.bin','room33.bin'])
+ assert.deepEqual(errors,[])
+ const result={fit,animationFrames:motion.length,errors,glbs,apps:['about','projects','books','notes','settings'],restored:true}
+ console.log(result)
+ fs.writeFileSync('qa/mac.json',JSON.stringify(result,null,2))
+ }finally{await browser.close()}
+}
+main().catch(e=>{console.error(e);process.exitCode=1})
+

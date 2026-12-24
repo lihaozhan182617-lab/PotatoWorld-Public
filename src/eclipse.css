@@ -1,0 +1,45 @@
+#eclipse{
+ width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0;
+ background:#100d14;color:#fff1d8;text-align:center;overflow:auto;
+ font:16px/1.8 var(--sans);--ember:#dc5331;--halo:#ffcc79;
+}
+#eclipse[open],#eclipse[open]::backdrop{animation:e-open 1.35s ease both}
+#eclipse::backdrop{background:#100d14}
+#eclipse[data-step=home]{--ember:#996346;--halo:#ffe5ad}
+#eclipse[data-step=divine]{--ember:#d89139;--halo:#fff3ae}
+#eclipse .e-scene{position:relative;height:51vh;min-height:225px;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 60%,var(--ember),#751e28 34%,#2a111e 66%,#100d14 88%)}
+#eclipse .e-scene::before{content:"";position:absolute;inset:0;opacity:.55;
+ background:radial-gradient(circle at 14% 30%,#ffcb86 0 .7px,transparent 1px) 0 0/127px 113px,
+ radial-gradient(circle at 64% 72%,#ffd89c 0 .9px,transparent 1.6px) 0 0/181px 83px;
+ animation:e-drift 14s linear infinite}
+#eclipse .e-sun{position:absolute;top:13%;left:50%;transform:translateX(-50%);height:44%;aspect-ratio:1;
+ border-radius:50%;background:var(--halo);box-shadow:0 0 10px 3px var(--halo),0 0 44px 14px var(--ember);overflow:hidden}
+#eclipse .e-sun::after{content:"";position:absolute;inset:1.5%;border-radius:50%;background:#120c13;
+ box-shadow:inset -5px -3px 12px #722018;animation:e-cross 2.2s cubic-bezier(.25,.6,.25,1) both}
+#eclipse:is([data-step=home],[data-step=divine]) .e-sun::after{animation:e-release 1.45s ease both}
+#eclipse .e-scene svg{position:absolute;bottom:0;left:0;width:100%;height:71%}
+#eclipse .e-family{position:absolute;bottom:31%;left:50%;transform:translateX(-50%);display:flex;align-items:flex-end;gap:1.6vh}
+#eclipse .e-family i{position:relative;width:.79em;height:1em;font-size:clamp(31px,6.5vh,80px);background:#100d14;
+ border-radius:48% 52% 47% 50% / 63% 60% 40% 37%;box-shadow:inset 0 1.6px 1px #f19255;transition:opacity 1.2s,translate 1.6s,filter 1.2s}
+#eclipse .e-family i:before,#eclipse .e-family i:after{content:"";position:absolute;background:inherit;width:.14em;height:.38em;top:45%;left:-.035em;border-radius:50%;transform:rotate(28deg)}
+#eclipse .e-family i:after{left:auto;right:-.035em;transform:rotate(-28deg)}
+#eclipse .e-family i:nth-child(2){font-size:clamp(39px,9vh,100px)}
+#eclipse .e-family i:nth-child(4){font-size:clamp(38px,8.2vh,92px)}
+#eclipse .e-family i:nth-child(3){background:#6f321f;box-shadow:inset 0 2px 4px #ffcc83}
+#eclipse[data-step=divine] i:not(:nth-child(3)){translate:0 -8vh;filter:blur(7px);opacity:0}
+#eclipse[data-step=divine] i:nth-child(3){background:#ffd06e;box-shadow:0 0 30px #ffb436}
+#eclipse .e-text{position:relative;margin:-5vh auto 0;padding:0 32px 36px;max-width:610px}
+#eclipse .e-text span{color:#dbad7d;letter-spacing:.34em;font-size:12px}
+#eclipse h2{font:600 clamp(38px,7vh,80px)/1.45 "STKaiti","KaiTi",serif;letter-spacing:.26em;text-indent:.26em;margin:1vh 0}
+#eclipse p{max-width:32em;min-height:3.6em;margin:0 auto;color:#e6cfc1;text-wrap:balance}
+#eclipse .e-options{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-top:3vh}
+#eclipse button{font:500 15px var(--sans);letter-spacing:.08em;padding:14px 28px;border:1px solid #ecd2ad66;background:#211b23;color:#fff1d8;border-radius:6px}
+#eclipse button+button{background:#762a29;border-color:#e58d69}
+#eclipse button:hover{background:#f6d59e;color:#26131b}
+#eclipse[data-step=confirm] .e-options{flex-direction:row-reverse}
+@keyframes e-open{from{opacity:0}to{opacity:1}}
+@keyframes e-cross{from{transform:translate(-103%,10%)}to{transform:translate(-1%,-1%)}}
+@keyframes e-release{from{transform:translate(-1%,-1%)}to{transform:translate(105%,-10%)}}
+@keyframes e-drift{to{background-position:0 -113px,0 -83px}}
+@media(prefers-reduced-motion:reduce){#eclipse[open],#eclipse[open]::backdrop,#eclipse *::before,#eclipse .e-scene .e-sun::after,#eclipse .e-family i{animation:none;transition:none}}

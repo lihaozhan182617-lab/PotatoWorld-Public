@@ -1,0 +1,19 @@
+PotatoWorld · Third-party runtime components
+
+Three.js r188 and addons — MIT
+https://github.com/mrdoob/three.js/tree/r188
+Full notice: ../school/vendor/LICENSE
+
+cannon-es — MIT
+https://github.com/pmndrs/cannon-es
+Full notice: ../school/vendor/CANNON-LICENSE
+
+MeshoptDecoder (distributed with Three.js r188) — MIT
+https://github.com/zeux/meshoptimizer
+Full notice: meshoptimizer.txt
+
+Basis Universal transcoder (distributed with Three.js r188) — Apache License 2.0
+https://github.com/BinomialLLC/basis_universal
+License text: Apache-2.0.txt
+
+These notices cover the listed components only. They do not grant rights to artwork, models, book covers, video, voices or other media. See the repository asset review before redistribution.

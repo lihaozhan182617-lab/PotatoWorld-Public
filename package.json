@@ -1,0 +1,23 @@
+{
+  "name": "potato-world",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    "check:pages": "node tools/check-pages.mjs",
+    "test:pages": "node tools/test-release.mjs --pages check-v2 maps",
+    "test": "node tools/test-release.mjs check-v2",
+    "prebuild": "node tools/sync-three.mjs",
+    "predev": "node tools/sync-three.mjs",
+    "test:r1": "node tools/space-test.mjs && node tools/desk-audit.mjs && node tools/school-queue.mjs && node tools/test-release.mjs baseline check-v2 art-check light-check budget fallback books exploration flight mirror closet props life personality dragon eclipse music mac maps performance school-checks school-bench school-collapse school-motion school-nine-test"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.56.1",
+    "vite": "7.3.1"
+  }
+}

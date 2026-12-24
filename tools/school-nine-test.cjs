@@ -1,0 +1,55 @@
+const {chromium}=require('playwright-core')
+const fs=require('node:fs'),assert=require('node:assert/strict')
+const out='qa/school-nine-test'
+fs.mkdirSync(out,{recursive:true})
+async function run(){
+ const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-proxy-server']})
+ try{
+ const page=await browser.newPage({viewport:{width:1280,height:720}})
+ const errors=[],report={chrome:browser.version(),errors}
+ page.on('pageerror',e=>errors.push(String(e)))
+ page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
+ await page.route('**/break.js',async route=>{
+  const response=await route.fetch()
+  await route.fulfill({response,body:(await response.text()).replace('return {warm(p,d)','return {impact,warm(p,d)')})
+ })
+ await page.addInitScript(()=>localStorage.setItem('room33-eclipse-v1','divine'))
+ await page.goto('http://127.0.0.1:'+process.argv[2]+'/school/index.html?qa')
+ await page.waitForFunction(()=>window.sandboxStats?.().frames>5,null,{timeout:60000})
+ report.gpu=await page.evaluate(()=>{const gl=document.querySelector('canvas').getContext('webgl2');const ext=gl.getExtension('WEBGL_debug_renderer_info');return ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):'unknown'})
+ const wait=ms=>page.waitForTimeout(ms),key=k=>page.keyboard.press(k)
+ const snap=n=>page.screenshot({path:out+'/'+n+'.png'})
+ const stats=()=>page.evaluate(()=>sandboxStats())
+ await page.mouse.click(450,220);await page.waitForFunction(()=>!!document.pointerLockElement)
+ await key('x');await wait(270);assert((await stats()).scan>0);await snap('eye')
+ await key('x');await key('Space');await key('g');await wait(170);assert((await stats()).spin>0)
+ await wait(770);await key('r');await key('Space');await page.keyboard.down('Shift');await page.keyboard.down('w')
+ await page.waitForFunction(()=>sandboxStats().chain>=2,null,{timeout:6500})
+ await page.keyboard.up('w');await page.keyboard.up('Shift')
+ report.chain=await stats()
+ await key('p');await wait(150);const frozen=await stats();assert(frozen.photo)
+ await page.keyboard.down('q');await wait(480);await page.keyboard.up('q');await page.mouse.wheel(0,90)
+ await snap('camera');await key('h')
+ const dl=page.waitForEvent('download');await key('Enter');await (await dl).saveAs(out+'/photo.png')
+ assert.equal((await stats()).frames,frozen.frames)
+ await key('p');await key('r');await key('Space')
+ await page.evaluate(()=>{testRoom.pos.set(86,145,551);testRoom.vel.setScalar(0)})
+ await key('c');await page.waitForFunction(()=>sandboxStats().landings>0,null,{timeout:6500})
+ report.dive=await stats();await key('r')
+ await page.waitForFunction(()=>!sandboxStats().broken)
+ report.transfer=await page.evaluate(()=>{
+  const {w}=testRoom, [a,b]=w.buildings.filter(x=>x.plan)
+  const c=b.cells.find(x=>x.mat!=='内'), end=c.center.clone(),start=end.clone()
+  start.x=b.bounds.min.x-2
+  w.impact(a.cells[0],start,end,22,38)
+  w.impact(a.cells[0],start,end,22,38)
+  return w.stats
+ })
+ assert.equal(report.transfer.domino,1)
+ await page.waitForFunction(()=>sandboxStats().best.domino===1)
+ await key('r');await page.reload();await page.waitForFunction(()=>window.sandboxStats?.().frames>4)
+ report.best=(await stats()).best;console.log(report.best,errors);fs.writeFileSync(out+'/nine.json',JSON.stringify(report,null,2))
+ assert(report.best.drop>=100&&report.best.chain>=2);assert.deepEqual(errors,[])
+ }finally{await browser.close()}
+}
+run().catch(e=>{console.error(e);process.exitCode=1})

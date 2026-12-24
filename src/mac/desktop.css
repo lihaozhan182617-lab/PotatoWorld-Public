@@ -1,0 +1,101 @@
+#computer{position:fixed;inset:0;margin:0;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none;background:none;color:white;overflow:hidden;user-select:none}
+#computer::backdrop{background:transparent}
+#computer .leave{position:absolute;bottom:max(10px,env(safe-area-inset-bottom));right:18px;border:1px solid #ffffff60;padding:10px 18px;border-radius:28px;background:#151a26de;color:white;backdrop-filter:blur(15px);font:14px system-ui}
+#computer .leave:focus:not(:focus-visible){outline:none}
+#computer .display{
+ --paper:#f8fafdf7;--side:#e3e9f3e0;--line:#24365a21;--fg:#202a3b;--muted:#536078;--blue:#176acf;--tint:#4389ff25;
+ position:absolute;left:0;top:0;transform-origin:0 0;border-radius:2.4% 2.4% 0 0;overflow:hidden;
+ isolation:isolate;font:16px/1.45 system-ui,"Microsoft YaHei",sans-serif;background:#19263b;text-align:left
+}
+#computer [data-theme="dark"]{--paper:#1c2535fa;--side:#303c50d9;--line:#ffffff25;--fg:#f7faff;--muted:#afc3df;--blue:#8ac8ff;--tint:#649aff44;color-scheme:dark}
+#computer :is(button,summary){cursor:pointer}
+#computer .display button{border:0;padding:0;background:none;color:inherit;font:inherit}
+#computer .wall,#computer .swatches button{background:url('/mac/lake.svg') center/cover}
+#computer .wall{position:absolute;inset:0;z-index:-1;transition:filter .4s}
+#computer .display[data-wall="dawn"] .wall,#computer .swatches [data-wall="dawn"]{filter:hue-rotate(-48deg) saturate(.65) brightness(1.22)}
+#computer .display[data-wall="night"] .wall,#computer .swatches [data-wall="night"]{background-image:linear-gradient(140deg,#36447444,#385d9122),url('/reading/night.jpg');background-position:75% 48%}
+#computer header,#computer .dock,#computer .windows article{backdrop-filter:blur(24px) saturate(1.3)}
+#computer header{height:35px;display:flex;align-items:center;gap:21px;padding:0 21px;background:#10173566;font-size:15px}
+#computer header i{flex:1}
+#computer header button:hover{text-decoration:underline}
+#computer .shortcuts{position:absolute;top:57px;right:14px;display:grid;gap:12px}
+#computer .display [data-app]{display:grid;justify-items:center;align-content:center;position:relative}
+#computer [data-app] svg{width:54px;height:54px;box-shadow:0 4px 8px #16213d40,inset 0 1px 2px #ffffff80;border-radius:24%;transition:transform .2s}
+#computer .shortcuts [data-app]{width:96px;gap:5px;font-size:14px;text-shadow:0 1px 4px #010720,0 1px 2px #010720;padding:5px 0;border-radius:10px}
+#computer .shortcuts [data-app]:hover{background:#fff2}
+#computer .dock{position:absolute;bottom:13px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:10px 14px 14px;background:#c5d6ff40;box-shadow:0 6px 20px #0917383b;border:1px solid #ffffff52;border-radius:22px}
+#computer .dock button:hover svg,#computer .dock button:focus-visible svg{transform:translateY(-7px) scale(1.16)}
+#computer .dock button:active svg{transform:scale(.91)}
+#computer .dock span{position:absolute;bottom:calc(100% + 21px);background:#101827da;white-space:nowrap;padding:4px 10px;border-radius:6px;opacity:0;pointer-events:none;font-size:14px}
+#computer .dock button:hover span{opacity:1}
+#computer .dock .running:after{content:'';position:absolute;bottom:-10px;width:5px;height:5px;border-radius:50%;background:white}
+#computer .windows{position:absolute;inset:0;pointer-events:none}
+#computer .windows article{position:absolute;width:716px;height:454px;pointer-events:auto;border-radius:17px;overflow:hidden;color:var(--fg);background:var(--paper);box-shadow:0 10px 32px #0e173737;border:1px solid #ffffff55;animation:mac-in .23s ease-out}
+#computer article.active{box-shadow:0 18px 55px #07133160}
+#computer .windows article.large{inset:41px 10px 100px!important;width:auto;height:auto}
+@keyframes mac-in{from{opacity:0;transform:translateY(12px) scale(.97)}}
+#computer .bar{position:relative;display:flex;align-items:center;gap:8px;padding:0 16px;height:43px;cursor:grab;touch-action:none;background:var(--side);border-bottom:1px solid var(--line)}
+#computer .bar:active{cursor:grabbing}
+#computer .bar strong{position:absolute;left:50%;transform:translateX(-50%);font-size:14px;pointer-events:none}
+#computer .bar button{border-radius:50%;width:16px;height:16px;color:transparent;font:bold 12px/16px system-ui;background:#ff645d}
+#computer .bar button:nth-child(2){background:#ffbd37}
+#computer .bar button:nth-child(3){background:#37ca53}
+#computer .bar:hover button,#computer .bar button:focus{color:#282233bb}
+#computer .content{height:calc(100% - 43px);overflow:auto}
+#computer :is(.profile,.preferences){padding:24px 35px}
+#computer :is(h1,h2,h3,p){margin:0 0 10px}
+#computer h1{font-size:31px;margin:7px 0}
+#computer h3{font-size:17px}
+#computer small{font-size:13px;letter-spacing:.4px;color:var(--muted)}
+#computer :is(input,textarea,select){font:inherit;color:var(--fg);border-radius:8px;border:1px solid var(--line);padding:9px;background:transparent;outline-color:var(--blue);user-select:text}
+#computer textarea{width:100%;resize:none;line-height:1.65}
+#computer .profile textarea{height:80px;background:var(--side);border:0}
+#computer .chips{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0 24px}
+#computer .chips span{background:var(--tint);color:var(--blue);padding:5px 10px;border-radius:18px;font-size:14px}
+#computer .works{display:flex;flex-wrap:wrap;gap:16px;padding:24px;overflow:auto;max-height:100%;align-items:start}
+#computer .works details{width:calc((100% - 32px)/3);background:var(--side);border-radius:12px;overflow:hidden;padding-bottom:15px}
+#computer .works summary{list-style:none}
+#computer .works details[open]{width:100%;order:-1}
+#computer .works img{width:100%;height:212px;object-fit:cover}
+#computer .works details[open] img{height:240px;object-fit:contain;background:#171e2a}
+#computer .works :is(p,h3,small){margin:10px 14px 4px}
+#computer .split{display:grid;grid-template-columns:29% 71%;height:100%}
+#computer .split aside{display:flex;flex-direction:column;gap:10px;background:var(--side);padding:14px 11px;min-height:0;min-width:0}
+#computer .split aside input{width:100%;font-size:15px}
+#computer .list{overflow:auto;scrollbar-width:thin}
+#computer .list button{display:block;width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;text-align:left;padding:10px;border-radius:8px;font-size:15px}
+#computer .list .marked:before{content:'● ';color:#ec9b3b}
+#computer .list button:hover,#computer .list .selected{background:var(--tint);color:var(--blue)}
+#computer .reading,#computer .pad{overflow:auto;padding:20px}
+#computer .info{display:flex;gap:18px;margin-bottom:16px}
+#computer .info img{width:112px;max-height:170px;object-fit:contain;align-self:start;box-shadow:0 6px 13px #0002}
+#computer .info h2{margin:4px 0;font-size:21px}
+#computer .info p{font-size:15px;margin:6px 0;line-height:1.65}
+#computer .info b{font-size:14px;color:var(--muted)}
+#computer .reading h3{display:inline}
+#computer .rating{display:inline-flex;margin-left:15px;vertical-align:middle;gap:3px}
+#computer .rating button{color:#aab1c1;font-size:26px}
+#computer .rating button:hover,#computer .rating button.lit{color:#f2a321}
+#computer .reading textarea{display:block;margin:6px 0;height:92px}
+#computer .pad{display:flex;flex-direction:column;gap:10px}
+#computer .pad div{display:flex;justify-content:space-between}
+#computer .pad textarea{flex:1;border:none;background:repeating-linear-gradient(transparent 0 30px,var(--line) 30px 31px);line-height:31px;padding:0 5px}
+#computer .pad button{color:#db5b50}
+#computer .split .new{padding:8px;color:var(--blue)}
+#computer .swatches{display:flex;gap:16px;margin:18px 0 26px}
+#computer .swatches button{flex:1;border-radius:12px;height:104px;color:white;text-shadow:0 1px 3px black;font-weight:600}
+#computer .swatches [aria-pressed=true]{outline:3px solid var(--blue);outline-offset:3px}
+#computer .preferences label{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+#computer .preferences input{width:22px;height:22px;accent-color:var(--blue)}
+#computer .warning{position:absolute;top:42px;left:16px;background:#952b27;padding:10px}
+#computer .compact header{gap:13px;padding:0 14px;font-size:16px;height:32px}
+#computer .compact .shortcuts{top:34px;gap:1px;right:6px}
+#computer .compact .shortcuts button{padding:2px;gap:1px}
+#computer .compact [data-app] svg{width:37px;height:37px}
+#computer .compact .dock{bottom:5px;padding:6px 16px 12px}
+#computer .compact .windows article{width:96%;height:72%;left:2%!important;top:9%!important}
+#computer .compact .windows article.large{inset:0 0 63px!important;width:100%}
+#computer .compact .bar button{width:23px;height:23px;color:#262a36}
+#computer .compact .bar{gap:14px}
+#computer .compact .works img{height:124px}
+@media(prefers-reduced-motion:reduce){#computer *{animation:none!important;transition:none!important}}

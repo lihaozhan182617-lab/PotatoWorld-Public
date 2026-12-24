@@ -1,0 +1,13 @@
+#places #explore,#walk button{border:none;border-radius:5px;background:#a8e1cf;color:#152d29;font-weight:650}
+#places #explore:hover,#walk button:hover{background:#d3faec}
+#walk{position:fixed;inset:0;pointer-events:none;color:#fff4de}
+.walk-bar{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);padding:9px 13px;border-radius:10px;border:1px solid #f8eacd40;background:#171c21e8;box-shadow:0 6px 24px #100d0c44;white-space:nowrap}
+#walk kbd{font:600 13px system-ui;padding:2px 6px;border:1px solid #ffffff40;border-radius:4px;background:#ffffff12}
+#walk button{pointer-events:auto;padding:9px 15px;margin-left:8px}
+#walk #quit{background:#ffffff16;color:#fff4de}
+#walk #quit:hover{background:#ffffff30}
+#aim{position:absolute;left:50%;top:50%}
+#aim i{position:absolute;transform:translate(-50%,-50%);width:5px;height:5px;background:white;border-radius:50%;box-shadow:0 0 3px 1px #000b}
+#aim:has(#hint:not([hidden])) i{outline:1px solid #adffe7;outline-offset:4px;background:#adffe7}
+#hint{position:absolute;top:23px;transform:translateX(-50%);padding:7px 13px;white-space:nowrap;border-radius:7px;background:#101a1ee8;box-shadow:0 4px 16px #1114}
+@media(max-width:1050px){#places button{padding-inline:10px}}

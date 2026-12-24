@@ -1,0 +1,50 @@
+const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
+;(async()=>{
+const b=await chromium.launch({channel:'chrome',args:['--no-proxy-server','--enable-unsafe-swiftshader']})
+try{
+ const p=await b.newPage({viewport:{width:1100,height:740}})
+ p.setDefaultTimeout(9500)
+ const errors=[]
+ p.on('pageerror',e=>{errors.push(e.message);console.log(e.message)})
+ p.on('console',m=>{if(m.type()==='error'){console.log(m.text().slice(0,180));errors.push(m.text())}})
+ await p.addInitScript(()=>{const f=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){if(this instanceof HTMLAudioElement&&this.src.startsWith('blob:'))window.track=this;return f.call(this)}})
+ const wait=t=>p.waitForTimeout(t)
+ const pose=()=>p.evaluate(()=>[...bookQA.camera.position.toArray(),...bookQA.camera.quaternion.toArray(),bookQA.camera.fov])
+ await p.goto('http://127.0.0.1:'+(process.argv[2]||4221)+'/room.html?qa')
+ await p.waitForFunction(()=>window.bookQA)
+ const orig=await pose()
+ const [x,y]=await p.evaluate(()=>{const c=bookQA.camera,v=c.position.clone().set(1.68,1.17,1.023).project(c);return [(1+v.x)*innerWidth/2,(1-v.y)*innerHeight/2]})
+ let hit
+ for(let i=-10;i<13&&!hit;i+=3)for(let j=-12;j<=12&&!hit;j+=3){
+   await p.mouse.move(x+i,y+j)
+   if(await p.locator('#label').isVisible()&&(await p.locator('#label').innerText()).includes('耳机'))hit=[x+i,y+j]
+ }
+ console.log('headphones',hit);assert(hit)
+ await p.mouse.click(...hit);await wait(1200)
+
+ await p.waitForSelector('#music[open]')
+ await p.setInputFiles('#music input[type=file]',['public/voices/dragon.wav','public/voices/yeah.wav'])
+ await p.waitForFunction(()=>window.track?.currentTime>.4)
+ await p.screenshot({path:'qa/new-music.png'})
+ await p.click('#toggleTrack');assert(await p.evaluate(()=>track.paused))
+ await p.click('#nextTrack');assert.equal(await p.innerText('#song'),'yeah')
+ await p.click('#prevTrack')
+ await p.click('#order');await p.click('#order')
+ await p.click('#seek');await p.click('#volume')
+ console.log(await p.evaluate(()=>[track.currentTime,track.volume,document.querySelector('#order').textContent]))
+ await p.click('#backMusic');await wait(920)
+ assert.deepEqual(await pose(),orig)
+ console.log('background',await p.evaluate(()=>!track.paused))
+ await p.click('#miniTrack');assert(await p.evaluate(()=>track.paused))
+ await p.click('#miniTrack');await p.waitForFunction(()=>!track.paused)
+ await p.reload();await p.waitForFunction(()=>window.bookQA)
+ await p.click('#menuKey');await p.click('#headset');await p.waitForSelector('#music[open]')
+ assert.equal(await p.locator('#tracks div').count(),2)
+ await p.click('#tracks button[title="从歌单移除"]')
+ assert.equal(await p.locator('#tracks div').count(),1)
+ await p.keyboard.press('Escape');await wait(900)
+ assert.equal(await p.evaluate(()=>bookQA.mode()),'Focus')
+ assert.deepEqual(errors,[])
+ console.log('music PASS')
+}finally{await b.close()}
+})()

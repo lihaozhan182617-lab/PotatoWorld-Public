@@ -1,0 +1,34 @@
+#music{--peach:#ffd09f;--line:#bceaff24;color:#f3f0e7;border:none;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:radial-gradient(ellipse at 15% 85%,#464459,transparent 57%),linear-gradient(125deg,#111727,#162934);font:15px var(--sans);overflow:auto}
+#music[open]{display:grid;place-items:center;animation:fade-in .45s ease}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+#music .turntable{width:min(1040px,90vw);padding:22px 0}
+#music header,#music .timeline,#music .controls,#music .listhead,#tracks>div{display:flex;align-items:center;justify-content:space-between;gap:15px}
+#music header b{font:600 15px var(--sans);letter-spacing:.18em;color:var(--peach)}
+#music button{background:transparent;color:inherit;border:1px solid var(--line);padding:10px 16px;border-radius:30px}
+#music button:hover{background:#fff2}
+#music main{display:grid;grid-template-columns:1fr 1fr;gap:7%;margin:4vh 0}
+#music section{min-width:0;text-align:center}
+#music .disc{display:grid;place-items:center;width:min(33vh,30vw);aspect-ratio:1;margin:auto;border-radius:50%;background:repeating-radial-gradient(circle,#10162299 0px 1px,#06091099 2px 3px),conic-gradient(#414957,#0a0f1b,#979bad,#121521,#090d14,#515969,#111420,#8d8ba9,#0c0e18,#414957);border:5px solid #111623;box-shadow:0 10px 38px #08081588;animation:revolve 13s linear infinite paused}
+#music.spinning .disc{animation-play-state:running}
+@keyframes revolve{to{transform:rotate(1turn)}}
+#art{width:44%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:#f2af84 center/cover;font:italic 700 4vh var(--serif);color:#272634}
+#bars{width:88%;height:5vh;margin:10px auto 0}
+#music h2{margin:8px 0 18px;font:600 23px var(--serif);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#music .timeline{font:13px var(--sans);font-variant-numeric:tabular-nums;color:#d2dcea}
+#music input{flex:1;min-width:0;accent-color:var(--peach)}
+#music .controls{justify-content:center;margin:17px auto}
+#music #toggleTrack,#music #importTrack{background:var(--peach);color:#282235;font-weight:600}
+#music #toggleTrack{padding-inline:32px}
+#music aside{background:#e8f7ff07;border:1px solid var(--line);border-radius:20px;padding:26px;min-width:0;display:flex;flex-direction:column}
+#tracks{height:42vh;overflow:auto;margin:22px 0;flex-grow:1;color:#b6c6d4}
+#tracks>div{padding:6px 0;border-bottom:1px solid var(--line);gap:0}
+#tracks button{border:0;text-align:left;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#tracks button:first-child{flex:1}
+#tracks .selected{color:var(--peach);background:#ffd09f09}
+#music footer,#music small{color:#a9c2cd;font-size:13px}
+#places{flex-wrap:wrap;justify-content:center}
+#places button{padding-inline:clamp(7px,1vw,18px)}
+#specialBar{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:7px 10px 7px 18px;background:#151b23e8;border:1px solid #ffebc333;border-radius:10px;white-space:nowrap}
+#specialBar button{background:#f6ddb5;color:#30241c;border:0;border-radius:6px;padding:8px 14px}
+#toast{position:fixed;top:9%;left:50%;transform:translateX(-50%);background:#161b23ec;padding:9px 16px;border-radius:9px;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#music .disc,#music[open]{animation:none}}
